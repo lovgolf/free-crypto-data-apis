@@ -55,6 +55,15 @@ All of these need **no key** for public market data. Per-IP limits are easy to h
 | [Jupiter API](https://dev.jup.ag/docs/api-setup) | Swap quotes, token prices, token lists on Solana | Optional | Keyless: 0.5 requests/s. Free key: 1 request/s | Keyless is only for testing. Pass a key in the `x-api-key` header |
 | [Birdeye Data](https://docs.birdeye.so/docs/rate-limiting) | Token prices, history, trades, holders | Free key | Standard (free) plan: 1 request/s, 3 endpoints only | Limit is per account, not per endpoint. Most endpoints need a paid plan |
 
+## Bitcoin, Ethereum and DeFi protocol data
+
+| Source | What it gives | Key | Free limit | Notes |
+|---|---|---|---|---|
+| [mempool.space API](https://mempool.space/docs/api/rest) | Bitcoin blocks, transactions, addresses, mempool and recommended fees | No | Not stated, check docs | Open-source Bitcoin explorer. The REST API lives under `mempool.space/api`. Checked 2026-12-19 |
+| [Ethplorer API](https://github.com/EverexIO/Ethplorer/wiki/Ethplorer-API) | Ethereum token info, top token holders, address and token history | Shared free key | `freekey`: 2 requests/s, 20/min, 100/hour, 1,000 per 24 hours, 3,000/week | Pass `apiKey=freekey`. The shared key is meant for development, not production. A free personal key is available after sign-up. Checked 2026-12-19 |
+| [Morpho Read API](https://docs.morpho.org/api/) | Morpho vaults, lending markets, oracles, tokens and chains | No (public Read API at `api.morpho.org`) | 750 requests/min per IP. Heavy abuse (834 requests/10 min per IP) gets a 7-day block | Use the REST Read API. The older Morpho GraphQL API shuts down on 31 Jan 2027. The Action API needs a key. Checked 2026-12-19 |
+| [growthepie API](https://docs.growthepie.com/api-reference/api) | Ethereum and L2 activity metrics: transaction counts, active addresses, fees, revenue | No | Guidance: no more than 10 calls/min | Served as JSON files under `api.growthepie.com`. Data is under CC BY 4.0: credit the source, and commercial use is allowed. Preferred credit: "Source: growthepie, https://www.growthepie.com". Checked 2026-12-19 |
+
 ## Token safety
 
 Safety tools flag risks, they do not prove a token is safe or a scam. Established coins can get flagged too.
